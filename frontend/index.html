@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeonLedger - Cyberpunk Crypto Logger</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="cyber-grid"></div>
+    
+    <header class="header">
+        <h1 class="glitch" data-text="NEON_LEDGER">NEON_LEDGER</h1>
+        <p class="subtitle">DECENTRALIZED ASSET TRACKER V1.0</p>
+        <button id="connectWalletBtn" class="cyber-btn">
+            <span class="btn-text">CONNECT_WALLET</span>
+            <span class="btn-glitch"></span>
+        </button>
+        <div id="walletAddress" class="wallet-display hidden"></div>
+    </header>
+
+    <main class="container">
+        <!-- Control Interface -->
+        <section class="panel control-panel">
+            <h2 class="panel-title">>> INPUT_DATA //</h2>
+            
+            <div class="tabs">
+                <button class="tab active" data-target="tradeForm">TRADE_SYNC</button>
+                <button class="tab" data-target="nftForm">NFT_VAULT</button>
+            </div>
+
+            <!-- Trade Form -->
+            <form id="tradeForm" class="cyber-form active-form">
+                <div class="form-group">
+                    <label>TOTAL_BALANCE (USD)</label>
+                    <input type="number" id="tradeBalance" required placeholder="e.g. 50000" />
+                </div>
+                <div class="form-group">
+                    <label>TRADE_TYPE</label>
+                    <select id="tradeType">
+                        <option value="BUY">BUY</option>
+                        <option value="SELL">SELL</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>ASSET_NAME</label>
+                    <input type="text" id="tradeAsset" required placeholder="e.g. ETH, BTC" />
+                </div>
+                <div class="form-group">
+                    <label>PNL (USD)</label>
+                    <input type="number" id="tradePnl" required placeholder="e.g. 250 or -100" />
+                </div>
+                <button type="submit" class="cyber-btn primary">
+                    <span class="btn-text">EMIT_TRADE_TX</span>
+                </button>
+            </form>
+
+            <!-- NFT Form -->
+            <form id="nftForm" class="cyber-form hidden-form">
+                <div class="form-group">
+                    <label>TOTAL_BALANCE (USD)</label>
+                    <input type="number" id="nftBalance" required placeholder="e.g. 50000" />
+                </div>
+                <div class="form-group">
+                    <label>NFT_NAME</label>
+                    <input type="text" id="nftName" required placeholder="e.g. CyberPunk Ape" />
+                </div>
+                <div class="form-group">
+                    <label>AMOUNT (ETH/USD)</label>
+                    <input type="number" id="nftAmount" required placeholder="e.g. 2.5" />
+                </div>
+                <button type="submit" class="cyber-btn primary">
+                    <span class="btn-text">EMIT_NFT_TX</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- Dashboard Analytics -->
+        <section class="panel analytics-panel">
+            <h2 class="panel-title">>> TELEMETRY //</h2>
+            <div class="chart-container">
+                <canvas id="pnlChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <canvas id="balanceChart"></canvas>
+            </div>
+        </section>
+
+        <!-- History Log -->
+        <section class="panel history-panel">
+            <h2 class="panel-title">>> DECENTRALIZED_LOGS //</h2>
+            <div class="history-list" id="historyList">
+                <div class="log-placeholder">WAITING_FOR_METAMASK...</div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.11.1/ethers.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
